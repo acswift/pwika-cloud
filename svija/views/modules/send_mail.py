@@ -44,6 +44,7 @@ import ssl
 from smtplib import SMTPException
 from django.core.mail import get_connection, EmailMessage
 from django.core.mail import send_mail
+from email.utils import formataddr
 from svija.models import Control
 ##
 
@@ -93,7 +94,7 @@ def send(settings, subject, body, frm, to, cc, bcc):
 
   if frm == '': frm = server
 
-  from_email     = frm + ' <noreply@' + server + '>'
+  from_email     = formataddr((frm, 'noreply@' + server))   # quotes the name when needed
 ##
 #———————————————————— compose array
 
