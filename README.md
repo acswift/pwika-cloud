@@ -61,7 +61,7 @@ test_settings.py          settings for the tests
 
 ## Questions and Bugs
 
-Found a bug? Please [open an issue](https://github.com/acswift/pwika-cloud/issues).
+Found a bug? Please [open an issue](https://github.com/acswift/pwika-cloud/issues). For a security problem, see [SECURITY.md](SECURITY.md).
 
 ## License
 
