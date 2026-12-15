@@ -722,9 +722,6 @@ class Evnt{
 
 console.groupCollapsed('Svija Vibe')
 
-//console.log()
-console.table(['apples', 'oranges', 'pears'])
-
 /*———————————————————————————————————————— disambiguate clipping masks COMMENTED OUT
 
 ——— A clipping path has three elements:
