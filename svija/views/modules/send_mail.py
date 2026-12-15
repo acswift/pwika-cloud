@@ -44,7 +44,7 @@ import ssl
 from smtplib import SMTPException
 from django.core.mail import get_connection, EmailMessage
 from django.core.mail import send_mail
-from svija.models import Control
+from email.utils import formataddr
 ##
 
 #:::::::::::::::::::::::::::::::::::::::: main definition
@@ -87,13 +87,11 @@ def send(settings, subject, body, frm, to, cc, bcc):
 
 #———————————————————— from address
 
-  server = Control.objects.first().mail_srv
-  if server == '':
-    return 'no server configured'
+  server = server_mail_name()
 
   if frm == '': frm = server
 
-  from_email     = frm + ' <noreply@' + server + '>'
+  from_email     = formataddr((frm, 'noreply@' + server))   # quotes the name when needed
 ##
 #———————————————————— compose array
 
@@ -109,6 +107,17 @@ def send(settings, subject, body, frm, to, cc, bcc):
 
   response = email.send(fail_silently=False)
   return response
+
+#———————————————————————————————————————— server_mail_name()
+#
+#   the name Postfix sends as: SPF, DKIM and DMARC are set up for it
+
+def server_mail_name():
+  try:
+    with open('/etc/mailname') as f:
+      return f.read().strip() or socket.getfqdn()
+  except OSError:
+    return socket.getfqdn()
 
 #:::::::::::::::::::::::::::::::::::::::: fin
 
