@@ -148,7 +148,7 @@ def integrate_fonts():
   
       this_font = adobe_font_from_list(this_font, adobe_font_list) 
 
-      if this_font == None: continue
+      if this_font is None: continue
   
       if this_font.adobe_url == '':
         this_font.adobe_url   = _('search css manually')

@@ -14,7 +14,7 @@ def get_accessibility(content):
 
     # https://regex101.com
     # matches a-z   0-9   \s   .   _   +   -   &  .txt or .html
-    filename = re.compile("^<p>[a-z,0-9,\s,\.,_,+,\-,&]+\.(txt|html)</p>$", re.I) 
+    filename = re.compile(r"^<p>[a-z,0-9,\s,\.,_,+,\-,&]+\.(txt|html)</p>$", re.I) 
 
     if filename.match(content):
         content = content[3:-4] # remove <p> tags

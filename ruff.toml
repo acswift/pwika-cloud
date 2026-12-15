@@ -1,0 +1,14 @@
+# Rules that find bugs. Style rules come later, when older files are converted.
+[lint]
+select = [
+  "E711", # == None
+  "E713", # not x in y
+  "E722", # except: with no exception type
+  "E9",   # code that doesn't run
+  "F",    # undefined, repeated or unused names
+  "W605", # invalid \ in a string
+]
+
+# The views share names through "import *", so ruff can't tell which imports
+# are unused, or where a name comes from.
+ignore = ["F401", "F403", "F405"]

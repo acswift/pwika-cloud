@@ -1,5 +1,7 @@
 # Pwika Cloud
 
+[![lint and test](https://github.com/acswift/pwika-cloud/actions/workflows/lint.yml/badge.svg?branch=stable)](https://github.com/acswift/pwika-cloud/actions/workflows/lint.yml)
+
 ![Pwika Cloud's admin: settings, pages, modules, fonts, scripts and redirects](images/pwika-cloud.png)
 
 Pwika Cloud is the server side of [Pwika](https://github.com/acswift/pwika), a way to build websites in Adobe Illustrator. It's a Django application that turns a folder of SVG files into a real website, with addresses, languages, selectable text, animation and a contact form.
@@ -59,7 +61,7 @@ test_settings.py          settings for the tests
 
 ## Questions and Bugs
 
-Found a bug? Please [open an issue](https://github.com/acswift/pwika-cloud/issues).
+Found a bug? Please [open an issue](https://github.com/acswift/pwika-cloud/issues). For a security problem, see [SECURITY.md](SECURITY.md).
 
 ## License
 

@@ -56,7 +56,7 @@ def MailView(request):
 
   settings  = Settings.objects.filter(enabled=True).first()
   section   = settings.section
-  blacklist = ".*[\\|\^|\$|\||\*|\+|\[|\{|<|>]+.*"
+  blacklist = ".*[\\|\\^|\\$|\\||\\*|\\+|\\[|\\{|<|>]+.*"
 ##
 #———————————————————————————————————————— check for validity
 

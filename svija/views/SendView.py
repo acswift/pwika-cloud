@@ -7,7 +7,7 @@
 #
 #   must be logged in to Cloud to use
 #
-#   /send?to=andrew@svija.love&bcc=camrias@free.fr
+#   /send?to=name@example.com&bcc=other@example.com
 #
 #   to send a test email, to make sure that
 #   the mail parameters are correct
@@ -20,12 +20,9 @@
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from svija.models import Settings
-from modules import send_mail
 from django.http import QueryDict
 
-# from modules import send_mail       
 from django.core.mail import EmailMessage
-from django.core.mail import send_mail
 
 #———————————————————————————————————————— send mail
 

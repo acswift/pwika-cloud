@@ -28,9 +28,6 @@ from PageObject import page_obj
 
 def get_script_sets(label, all_script_sets):
 
-  #comments
-  hjc = hcc = bjc = svc = htc = fmc = ''
-
   final_list = []
 
 #———————————————————————————————————————— iterate through scripts-linked-in-page
@@ -47,23 +44,18 @@ def get_script_sets(label, all_script_sets):
       if this_script.enabled:
   
         if this_script.type == 'head JS':
-          hjc = '\n\n//———————————————————————————————————————— ' + label + '\n\n'
           hj += get_script('js', this_script.name, this_script.content)
   
         if this_script.type == 'CSS':
-          hcc = '\n\n/*———————————————————————————————————————— ' + label + ' */\n\n'
           hc += get_script('css', this_script.name, this_script.content)
   
         if this_script.type == 'body JS':
-          bjc = '\n\n//———————————————————————————————————————— ' + label + '\n\n'
           bj += get_script('js', this_script.name, this_script.content)
   
         if this_script.type == 'HTML':
-          htc = '\n\n<!--—————————————————————————————————————— ' + label + ' -->\n\n'
           ht += get_script('html', this_script.name, this_script.content)
   
         if this_script.type == 'form':
-          fmc = '\n\n<!--—————————————————————————————————————— ' + label + ' -->\n\n'
           fm += get_script('html', this_script.name, this_script.content)
   
 #———————————————————————————————————————— append iteration results
@@ -71,9 +63,6 @@ def get_script_sets(label, all_script_sets):
     final_list.append(page_obj(hj, hc, bj, sv, ht, fm) )
 
 #———————————————————————————————————————— prepare return
-
-  comments = page_obj(hjc, hcc, bjc, svc, htc, fmc)
-# final_list = [comments, *final_list]
 
   return final_list
 
