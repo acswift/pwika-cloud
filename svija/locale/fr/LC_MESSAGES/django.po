@@ -805,3 +805,12 @@ msgstr "Tous les écrans"
 
 #~ msgid "name filename"
 #~ msgstr "nom & fichier"
+
+msgid "page cache"
+msgstr "cache des pages"
+
+msgid "cache active"
+msgstr "cache actif"
+
+msgid "descCached"
+msgstr "À activer quand le site reçoit de vraies visites : les pages se chargent plus vite, mais les visiteurs ne voient les modifications qu'une fois le cache vidé. Pwika Sync le vide tout seul après un envoi ; avec un autre programme, visitez /csync."

@@ -1,19 +1,23 @@
-"""Tests for the contact form: who a site's mail can go to."""
+"""Tests for the contact form and the page cache."""
 
 from unittest.mock import mock_open, patch
 
+from django.contrib.auth.models import AnonymousUser
 from django.core import mail
-from django.test import TestCase
+from django.core.cache import cache
+from django.db import connection
+from django.db.migrations.executor import MigrationExecutor
+from django.http import HttpResponse
+from django.test import RequestFactory, TestCase, TransactionTestCase
 
-from svija.models import Control, Robots, Section, Settings
+from svija.models import Robots, Section, Settings
+from svija.views.modules.cache_per_user import cache_per_user
 
 
 class MailViewTests(TestCase):
     """Mail goes to the addresses in the section's settings, and nowhere else."""
 
     def setUp(self):
-        Control.objects.all().delete()
-        Control.objects.create(mail_srv="mail.example.com")
         Settings.objects.all().delete()
         Robots.objects.create(name="test")
         self.section = Section.objects.create(
@@ -71,3 +75,69 @@ class MailViewTests(TestCase):
 
     def test_get_is_not_found(self):
         self.assertEqual(self.client.get("/mail").status_code, 404)
+
+
+class PageCacheTests(TestCase):
+    """The "cache active" box in URL & Settings turns the page cache on."""
+
+    def setUp(self):
+        cache.clear()
+        self.addCleanup(cache.clear)
+        Settings.objects.all().delete()
+
+    def create_settings(self, **values):
+        Robots.objects.create(name="test")
+        section = Section.objects.create(code="xx", name="Test", default_page="home")
+        return Settings.objects.create(section=section, url="example.com", **values)
+
+    def count_renders(self):
+        """Ask for the same page twice and return how often it was built."""
+        renders = []
+
+        @cache_per_user(ttl=60)
+        def view(request):
+            renders.append(request)
+            return HttpResponse("page")
+
+        for _ in range(2):
+            request = RequestFactory().get("/xx/home")
+            request.user = AnonymousUser()
+            request.screen_code = "cp"
+            view(request)
+        return len(renders)
+
+    def test_cache_on(self):
+        self.create_settings(cached=True)
+        self.assertEqual(self.count_renders(), 1)
+
+    def test_cache_is_off_by_default(self):
+        self.create_settings()
+        self.assertEqual(self.count_renders(), 2)
+
+    def test_no_settings_means_no_cache(self):
+        self.assertEqual(self.count_renders(), 2)
+
+
+class CacheMigrationTests(TransactionTestCase):
+    """Migration 0332 carries the cache setting over to URL & Settings."""
+
+    def migrate(self, name):
+        executor = MigrationExecutor(connection)
+        executor.migrate([("svija", name)])
+        return executor.loader.project_state([("svija", name)]).apps
+
+    def test_keeps_the_value_in_use(self):
+        old = self.migrate("0331_alter_control_mail_srv")
+        self.addCleanup(self.migrate, "0332_settings_cached")
+        robots = old.get_model("svija", "Robots").objects.create(name="test")
+        section = old.get_model("svija", "Section").objects.create(code="xx")
+        old.get_model("svija", "Settings").objects.create(
+            robots=robots, section=section, url="example.com"
+        )
+        control = old.get_model("svija", "Control")
+        control.objects.all().delete()
+        control.objects.create(cached=False, cached_h=True)
+
+        new = self.migrate("0332_settings_cached")
+
+        self.assertTrue(new.get_model("svija", "Settings").objects.get().cached)

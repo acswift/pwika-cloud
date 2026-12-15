@@ -50,30 +50,6 @@ text = _('x offset')
 text = _('y offset')
 text = _('z index')
 ##
-#———————————————————————————————————————— control · no dependencies
-
-from .models import Control
-class ControlAdmin(admin.ModelAdmin):
-
-  # prevent bulk deletion in list view except in debug mode
-  # https://gaetangrond.me/posts/django/protecting-data-in-django-admin-preventing-accidental-deletions/
-  def has_add_permission(self, request, obj=None):
-    return settings.DEBUG
-
-  def has_delete_permission(self, request, obj=None):
-    return settings.DEBUG
-
-  # display on parent page
-  list_display = ('limit', 'used', 'cached',)
-  save_on_top = True
-  save_as = True
-
-  fieldsets = [ 
-    ('site settings',   {'fields': [('limit', 'cached'), ('used', 'mail_srv',),'password',],}),
-  ]   
-
-admin.site.register(Control, ControlAdmin)
-##
 #———————————————————————————————————————— redirect · no dependencies
 
 descRedirect = _("descRedirect")
@@ -301,6 +277,7 @@ class SettingsAdmin(admin.ModelAdmin):
     (_('website settings'), {'fields': [('url', 'enabled', 'p3_color',), ('analytics_id', 'tracking_on', ), 'section', ('robots',),],'description': descSettings,}),
     (_('adobe web project'), {'fields': ['adobe_project', 'adobe_sheet',],'description': descAdobeProject,}),
     (_('svija cloud colors'), {'fields': [('color_main', 'color_dark', 'color_accent',),],'description': descColors,}),
+    (_('page cache'), {'fields': ['cached',],}),
 #     ('backup preferences', {'fields': ['backup_interval', 'backup_next', ], 'classes': ['collapse']}),
   ]   
 

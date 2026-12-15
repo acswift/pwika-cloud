@@ -8,7 +8,7 @@ from django.core.cache import cache
 from django.core.cache import cache as memcache
 from django.http import HttpResponse, HttpResponseNotFound
 from django.views.decorators.cache import never_cache
-from svija.models import Control
+from svija.models import Settings
 
 #———————————————————————————————————————— original notes
 #
@@ -38,47 +38,10 @@ def cache_per_user(ttl=None, cache_post=False):
             return_cached_content = True
             page_content          = None
 
-#———————————————————————————————————————— no cache if control.cached = false
+#———————————————————————————————————————— no cache unless it's on in URL & Settings
 
-            # models ending in _h are not visible in admin
-            control = Control.objects.first()
-
-            # if control model is missing, don't cache
-            if type(control) is type(None):
-              return_cached_content = False
-
-            # control exists · since password is not set
-            # we apply the limits imposed by control
-            elif control.password == '':
-              control.limit      = control.limit_h
-              control.used       = control.used_h
-              control.cached     = control.cached_h
-              return_cached_content = control.cached_h
-
-            # control exists · password is wrong
-            # we apply the limits imposed by control
-            # delete password for housekeeping
-            elif control.password != 'aYtr)54Ytrf':
-              control.limit      = control.limit_h
-              control.used       = control.used_h
-              control.cached     = control.cached_h
-
-              # reset in case 
-              control.password   = ''
-              control.save()
-              return_cached_content = control.cached_h
-
-            # first visit sice control was updated
-            # we know because the password is filled
-            # so update the control model and
-            # delete password
-            else:
-              control.limit_h    = control.limit
-              control.used_h     = control.used
-              control.cached_h   = control.cached
-              control.password   = ''
-              control.save()
-              return_cached_content = control.cached_h
+            settings = Settings.objects.filter(enabled=True).first()
+            return_cached_content = settings is not None and settings.cached
 
 #———————————————————————————————————————— no cache for POST or admins
 

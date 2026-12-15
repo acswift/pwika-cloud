@@ -81,26 +81,6 @@ class slashOrHTTPS(models.CharField):         # for redirects
           value = '/' + value
         return value.lower()
 ##
-#———————————————————————————————————————— control · no dependencies
-
-# _h fields are not in admin, but are updated when password is correct by cache_per_user module
-
-class Control(models.Model): 
-    limit    = models.PositiveIntegerField(default=300, verbose_name='SYNC folder MB max',)
-    limit_h  = models.PositiveIntegerField(default=300, verbose_name='SYNC folder MB max',)
-    used     = models.PositiveIntegerField(default=300, verbose_name='SYNC folder MB current',)
-    used_h   = models.PositiveIntegerField(default=300, verbose_name='SYNC folder MB current',)
-    cached   = models.BooleanField(default=False, verbose_name='cache active',)
-    cached_h = models.BooleanField(default=False, verbose_name='cache active',)
-    password = models.CharField(max_length=20, default='', verbose_name='password')
-    mail_srv = models.CharField(max_length=200, default='svija.site', verbose_name=_('email server'),      blank=True,)
-
-    def __str__(self):
-        return "Site Configuration"
-    class Meta:
-        verbose_name = "control"
-        verbose_name_plural = "Control"
-##
 #———————————————————————————————————————— redirect · no dependencies
 
 class Redirect(models.Model): 
@@ -388,6 +368,8 @@ class Settings(models.Model):
     color_main     = models.CharField(max_length=80, default='rgb(70%, 100%, 0%)', verbose_name=_('main color'),blank=True,)
     color_accent   = models.CharField(max_length=80, default='rgb(87%, 100%, 60% )', verbose_name=_('accent color'),blank=True,)
     color_dark     = models.CharField(max_length=80, default='rgb(15%, 15%, 15% )', verbose_name=_('dark color'),blank=True,)
+
+    cached         = models.BooleanField(default=False, verbose_name=_('cache active'), help_text=_('descCached'),)
 
     # email settings
     mail_id       = models.CharField(max_length=200, default='', verbose_name=_('email username'),    blank=True,)

@@ -801,3 +801,12 @@ msgstr "All Screens"
 
 #~ msgid "maps api key"
 #~ msgstr "Google Maps API key"
+
+msgid "page cache"
+msgstr "page cache"
+
+msgid "cache active"
+msgstr "cache active"
+
+msgid "descCached"
+msgstr "Turn this on once the site gets real traffic: pages load faster, but visitors only see changes after the cache is cleared. Pwika Sync clears it by itself after an upload; with any other program, visit /csync."
