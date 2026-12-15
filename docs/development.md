@@ -42,6 +42,16 @@ Commit the `.mo` files too: servers use them as they are. Words that Django need
 
 The admin shows a message loaded from `msg.pwika.com/cloud/VERSION/en.html` (and `fr.html`), so each version can have its own. The file holds only HTML and its CSS, without `<head>` or `<body>`.
 
+## Updating GSAP
+
+`static/svija/js/gsap.min.js` is the official file, unchanged. To update it, choose a version from [npm](https://www.npmjs.com/package/gsap?activeTab=versions):
+
+```bash
+curl -fo svija/static/svija/js/gsap.min.js https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js
+```
+
+Then check a few animated pages, and run `collectstatic` on each site.
+
 ## Releasing
 
 1. on a branch, change the version in `setup.py`, `views/__init__.py`, `static/admin/js/fetch-remote.js` and `templates/admin/base_site.html`
