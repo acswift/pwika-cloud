@@ -8,3 +8,4 @@ untracked/*
 dist/
 build/
 *.egg-info/
+venv/
