@@ -45,5 +45,5 @@ The admin shows a message loaded from `msg.pwika.com/cloud/VERSION/en.html` (and
 ## Releasing
 
 1. on a branch, change the version in `setup.py`, `views/__init__.py`, `static/admin/js/fetch-remote.js` and `templates/admin/base_site.html`
-2. merge it, then tag `stable`: `git tag -a v2.4.0 -m "Pwika Cloud 2.4.0"`
+2. merge it, then tag `main`: `git tag -a v2.4.1 -m "Pwika Cloud 2.4.1"`
 3. push the tag and make a release with `gh release create`

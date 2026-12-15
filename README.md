@@ -1,6 +1,6 @@
 # Pwika Cloud
 
-[![lint and test](https://github.com/acswift/pwika-cloud/actions/workflows/lint.yml/badge.svg?branch=stable)](https://github.com/acswift/pwika-cloud/actions/workflows/lint.yml)
+[![lint and test](https://github.com/acswift/pwika-cloud/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/acswift/pwika-cloud/actions/workflows/lint.yml)
 
 ![Pwika Cloud's admin: settings, pages, modules, fonts, scripts and redirects](images/pwika-cloud.png)
 
