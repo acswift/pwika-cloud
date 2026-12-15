@@ -23,6 +23,12 @@ Pwika Cloud is the server side of [Pwika](https://github.com/acswift/pwika), a w
 - **page cache** that can be turned on for each site
 - **admin** in English and French
 
+## Documentation
+
+- [the Pwika wiki](https://github.com/acswift/pwika/wiki): using Pwika, from installing it to fonts, animation and settings
+- [How Pages Work](docs/how-pages-work.md): what happens between a request and the finished page
+- [Development](docs/development.md): translations, the admin, updating a server, releasing
+
 ## Installing
 
 Pwika Cloud runs on a Debian server with PostgreSQL, nginx and uWSGI. Two other repos do the work:
@@ -57,6 +63,7 @@ svija/                    the Django application (Svija is Pwika's old name)
 ├── migrations/
 └── tests.py
 test_settings.py          settings for the tests
+docs/                     how it works, for developers
 ```
 
 ## Questions and Bugs
