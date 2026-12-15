@@ -49,7 +49,7 @@ The order matters, because each script uses what the ones before it set up. In t
 
 Then, in the `<body>`, `scrollbars.js` comes before the page's content and `page_background.js` and `vibe.js` (the animations) after it.
 
-Each script has two versions in `templates/svija/js/`: `_max.js` is the one to edit, and `_min.js` is the minified copy that the page uses.
+Each script has two versions in `templates/svija/js/`: `_max.js` is the one to edit, and `_min.js` is the minified copy that the page uses. Vibe is the exception: it's developed in [pwika-animation](https://github.com/acswift/pwika-animation), and both files here are copies.
 
 ## Page Size
 
