@@ -44,10 +44,8 @@ def rewrite_svg(raw_name, svg_path, settings_id, use_p3, is_page, object_name):
   linear_modifier = 'lin_'
   radial_modifier = 'rad_'
 
-  width = height = 0
   first_line     = ''
   final_svg      = ''
-  debug          = 'working'
   px_width       = 0
   px_height      = 0
   new_format     = True       # x2F or data-name
@@ -222,7 +220,6 @@ def rewrite_svg(raw_name, svg_path, settings_id, use_p3, is_page, object_name):
   # for style info, then match with font-family via classes
 
   for x in range(css_first, css_last):
-    xstr = str(x)
     # look for font-weight where previous line is not font-family
     if 'font-weight' in svg_lines[x] and 'font-family' not in svg_lines[x-1] :
       classes = get_class_list(svg_lines, x)
@@ -242,15 +239,13 @@ def rewrite_svg(raw_name, svg_path, settings_id, use_p3, is_page, object_name):
   #———————————————————————————————————————— ▼▲ add new fonts
 
   for font_object in new_fonts:
-    new_font = Font.objects.create(
+    Font.objects.create(
       svg_ref = font_object['svg_ref'],
       family  = font_object['family'],
       weight  = font_object['weight'],
       style   = font_object['style'],
       enabled = True,
     )
-
-    new_font.save
 
 
 #:::::::::::::::::::::::::::::::::::::::: process SVG: unique id's & P3 color
@@ -549,11 +544,6 @@ def update_css(google_font, style_string):
 
   famly_given = "'" + google_font[0].family + "';"
   style_given = google_font[0].style.lower()
-
-  # these are not currently used
-  weights = ['100','200','300','400','500','600','700','800','900','Thin','ExtraLight','Light','Regular','Medium','SemiBold','Bold','ExtraBold','Heavy','Black',]
-  styles = ['Normal','Italic','Oblique',]
-  widths = ['Condensed', 'Extended',]
 
   sty = wgt = ''
 

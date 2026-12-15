@@ -87,8 +87,6 @@ def update_db():
     scriptscripts__isnull=False
   ).distinct()
 
-  scripts_deleted = str(len(scripts))
-
   # collect primary keys first
   script_ids = scripts.values_list('id', flat=True)
 
@@ -105,8 +103,6 @@ def update_db():
     Q(name__icontains='cloud'),
     modulescript__isnull=False
   ).distinct()
-
-  modules_deleted = str(len(modules))
 
   # collect primary keys first
   module_ids = modules.values_list('id', flat=True)

@@ -27,7 +27,7 @@ app_name = 'svija'
 # "../../Links/shadow drop.png"
 
 image_folder = '.*Links'                  # image folder
-image_file = '.*\.(jpeg|jpg|png|gif)'   # image file
+image_file = r'.*\.(jpeg|jpg|png|gif)'   # image file
 
 # https://www.regular-expressions.info/modifiers.html
 

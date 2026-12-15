@@ -46,12 +46,10 @@ def Error404(request, *args, **kwargs):
 
 #———————————————————————————————————————— variables
 
-  missing_image       = '<pre>\n\n   missing image'
   msg_broken          = '<pre>\n\n   Configuration Error\n\n   Please contact support@svija.com.'
   msg_missing         = '<pre>\n\n   Page Missing\n\n   To customize this message, add a page called "missing" to this section.'
   msg_missing        +=      '\n\n   There should be a "missing" page for each screen size.'
 
-  missing_page_exists = False
   section_code        = ''
 
 #———————————————————————————————————————— 1. is it an admin page?
@@ -62,7 +60,7 @@ def Error404(request, *args, **kwargs):
 #———————————————————————————————————————— 2. is it an image?
 # see also LinksView.py
 
-  pf = '.+\.(jpeg|jpg|png|gif)$'
+  pf = r'.+\.(jpeg|jpg|png|gif)$'
   img_file = request.path
 
   if re.search(pf, request.path):
@@ -90,10 +88,10 @@ def Error404(request, *args, **kwargs):
 
   if section_code != '':
     try:
-      section = Section.objects.get(code=section_code)
+      Section.objects.get(code=section_code)
 
     # get rid of invalid code
-    except:
+    except Exception:
       section_code = ''
 
 #———————————————————————————————————————— get default if not available
@@ -101,7 +99,7 @@ def Error404(request, *args, **kwargs):
   if section_code == '':
     try:
       section_code = Settings.objects.get(enabled=True).section.code
-    except:
+    except Exception:
       response             = HttpResponse(msg_broken)
       response.status_code = 404
       return response
@@ -109,14 +107,14 @@ def Error404(request, *args, **kwargs):
 #———————————————————————————————————————— 5. is there a valid screen code in a cookie?
 
   screen_code = request.COOKIES.get('screen_code')
-  if screen_code == None: screen_code = ''
+  if screen_code is None: screen_code = ''
  
   if screen_code != '':
     try:
-      screen = Screen.objects.get(code=screen_code)
+      Screen.objects.get(code=screen_code)
 
     # get rid of invalid code
-    except:
+    except Exception:
       screen_code = ''
 
 #———————————————————————————————————————— get default if not
@@ -124,7 +122,7 @@ def Error404(request, *args, **kwargs):
   if screen_code == '':
     try:
       screen_code = Screen.objects.first().code
-    except:
+    except Exception:
       response             = HttpResponse(msg_broken)
       response.status_code = 404
       return response
@@ -133,7 +131,7 @@ def Error404(request, *args, **kwargs):
 
   try:
     response = construct_page(request, section_code, 'missing', screen_code, 404)
-  except:
+  except Exception:
     response = HttpResponse(msg_missing)
 
   response.status_code = 404

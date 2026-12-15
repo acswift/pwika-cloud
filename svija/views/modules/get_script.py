@@ -16,7 +16,7 @@ def get_script(kind, name, content):
 
     # https://regex101.com
     # matches a-z   0-9   \s   .   _   +   -   &  .ext (2 or 3 letters)
-    filename = re.compile("^[a-z,0-9,\s,\.,_,+,\-,&]+\.[a-z]{2,4}$", re.I) 
+    filename = re.compile(r"^[a-z,0-9,\s,\.,_,+,\-,&]+\.[a-z]{2,4}$", re.I) 
 
     if filename.match(content):
         sub_path = '/SYNC/SYSTEM/Scripts/' + content
