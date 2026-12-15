@@ -5,3 +5,6 @@ untracked/*
 "Icon\r"                                                                         
 *__pycache__*
 *.swp
+dist/
+build/
+*.egg-info/

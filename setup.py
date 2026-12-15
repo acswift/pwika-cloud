@@ -9,7 +9,7 @@ os.chdir(os.path.normpath(os.path.join(os.path.abspath(__file__), os.pardir)))
 
 setup(
     name='django-svija',
-    version='2.3.5',
+    version='2.4.0',
     packages=find_packages(),
     include_package_data=True,
     package_data={
@@ -20,22 +20,19 @@ setup(
     },
 
 #   package_data={'fixtures': ['svija/fixtures/*.json']},
-    license='MIT License',
+    license='AGPL-3.0-or-later',
     description='A CMS for web sites built with Adobe Illustrator pages.',
     long_description=README,
-    url='https://tech.svija.com/',
+    url='https://github.com/acswift/pwika-cloud',
     author='Andrew Swift',
-    author_email='hello@svija.com',
+    author_email='dev@acswift.com',
     classifiers=[
         'Environment :: Web Environment',
         'Framework :: Django',
-        'Framework :: Django :: 2.2.1',  # replace "X.Y" as appropriate
         'Intended Audience :: Developers',
-        'License :: OSI Approved :: BSD License',  # example license
         'Operating System :: OS Independent',
         'Programming Language :: Python',
-        'Programming Language :: Python :: 3.5',
-        'Programming Language :: Python :: 3.6',
+        'Programming Language :: Python :: 3',
         'Topic :: Internet :: WWW/HTTP',
         'Topic :: Internet :: WWW/HTTP :: Dynamic Content',
     ],
