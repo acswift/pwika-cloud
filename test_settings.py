@@ -4,7 +4,7 @@ python -m django test --settings=test_settings
 """
 
 SECRET_KEY = "only-for-tests"
-USE_TZ = False
+USE_TZ = True
 ROOT_URLCONF = "svija.urls"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 

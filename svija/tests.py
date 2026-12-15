@@ -1,5 +1,7 @@
 """Tests for the contact form: who a site's mail can go to."""
 
+from unittest.mock import mock_open, patch
+
 from django.core import mail
 from django.test import TestCase
 
@@ -51,6 +53,13 @@ class MailViewTests(TestCase):
                 )
                 self.assertEqual(sent.subject, "Contact form")
                 self.assertNotIn("Your bank", sent.from_email)
+
+    def test_sender_is_the_server_itself(self):
+        with patch("builtins.open", mock_open(read_data="mail.example.com\n")):
+            self.send("Hello")
+        self.assertEqual(
+            mail.outbox[0].from_email, '"mail.example.com" <noreply@mail.example.com>'
+        )
 
     def test_works_without_a_referer(self):
         self.assertEqual(self.send("Hello").content, b"")
