@@ -67,7 +67,7 @@ def MailView(request):
 
   message = request.POST.get('message')
 
-  if message=='':
+  if not message:
     return HttpResponse('E1')
 
   if re.match(blacklist, message): # special characters needed for passwords
@@ -75,7 +75,9 @@ def MailView(request):
 ##
 #———————————————————————————————————————— get section from referrer
 
-  referrer = request.META.get('HTTP_REFERER') # https://svija.love/en/try
+  # only chooses between the site's own sections, never an address:
+  # the client sends the Referer, so it can't be trusted
+  referrer = request.META.get('HTTP_REFERER', '') # https://svija.love/en/try
 
   if referrer.count('/') > 3:
     parts = referrer.split('/')
@@ -86,63 +88,15 @@ def MailView(request):
       section = ref_section
 ##
 #———————————————————————————————————————— section-dependent parameters
+#
+#   recipients come only from the section's settings in Django admin:
+#   nothing in the request can add or change one
 
   frm      = ''
   to       = [section.email]
   cc       = []
-  bcc      = [section.bcc]
+  bcc      = [section.bcc] if section.bcc else []
   subject  = section.subject
-##
-#———————————————————————————————————————— multiple recipients uniquely for our own domains
-#
-#   for regular sites, the message will just be sent to the addresses
-#   configured in section settings (to & bcc).
-#
-#   for sites in the "domains" array, the last lines of the message
-#   will be searched for to, from, subject, cc and bcc
-#   and that information will be used to send the email
-#
-#   this allows us (Svija) to do custom sign-up forms etc.
-#
-#   type python3 to get console
-
-  # referrer = https://svija.dev/access
-  protocol, slash, realDomain, trash = referrer.split('/',3)
-
-  domains = ['acswift.com', 'pwika.com',]
-  authorized = False
-  
-  for thisDomain in domains:
-    if realDomain == thisDomain:
-      authorized = True
-
-  allLines = message.split('\n');
-
-  #————— loop through lines beginning with last
-
-  lastLine = allLines[-1]
-  while lastLine[:5]=='from:' or lastLine[:3]=='to:' or lastLine[:3]=='cc:' or lastLine[:4]=='bcc:' or lastLine[:8]=='subject:':
-
-    if authorized:
-      try:
-        if   lastLine[:3] == 'sub': subject =  stripReturns(lastLine[8:])
-        elif lastLine[:3] == 'fro': frm     =  stripReturns(lastLine[5:])
-        elif lastLine[:3] == 'to:': to      = [stripReturns(lastLine[3:])]
-        elif lastLine[:3] == 'cc:': cc.append (stripReturns(lastLine[3:]))
-        elif lastLine[:3] == 'bcc': bcc.append(stripReturns(lastLine[4:]))
-  
-      except:
-        nothing = 0 
-
-    del allLines[-1]
-    lastLine = allLines[-1]
-
-  ## while ————————————————————
-
-  if authorized:
-    bcc.append(section.email) # don't lose original "to" if a new one was used
-
-  message = '\n'.join(allLines)
 ##
 #———————————————————————————————————————— send message
 
@@ -163,13 +117,6 @@ def stripQuotes(str):
   str = re.sub('"', "''", str)
   str = re.sub("'", "’" , str)
   str = re.sub("`", "’" , str)
-  return str
-##
-#———————————————————————————————————————— stripReturns(str)
-
-def stripReturns(str):
-  str = re.sub('\n', '' , str)
-  str = re.sub('\r', '' , str)
   return str
 ##
 
