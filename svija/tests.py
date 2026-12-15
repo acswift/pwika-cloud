@@ -1,5 +1,8 @@
-"""Tests for the contact form and the page cache."""
+"""Tests for the contact form, the page cache and the images in Links folders."""
 
+import os
+import tempfile
+from pathlib import Path
 from unittest.mock import mock_open, patch
 
 from django.contrib.auth.models import AnonymousUser
@@ -141,3 +144,47 @@ class CacheMigrationTests(TransactionTestCase):
         new = self.migrate("0332_settings_cached")
 
         self.assertTrue(new.get_model("svija", "Settings").objects.get().cached)
+
+
+class LinksViewTests(TestCase):
+    """Images come from the site's SYNC folder, and nowhere else."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.addCleanup(os.chdir, os.getcwd())
+
+        # as on a server: SYNC is a link to a folder outside the project
+        root = Path(folder.name)
+        self.add(root / "home/SYNC/Pwika/Links/photo.jpg", b"photo")
+        self.add(root / "home/secret.jpg", b"secret")
+        self.add(root / "site/secret.jpg", b"secret")
+        self.add(root / "site/SYNC-old/secret.jpg", b"secret")
+        self.add(root / "site/static/svija/img/ff0000.jpg", b"missing")
+        (root / "site/SYNC").symlink_to(root / "home/SYNC")
+        os.chdir(root / "site")
+
+    def add(self, path, content):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+
+    def get(self, path):
+        response = self.client.get(path)
+        return response.status_code, response.getvalue()
+
+    def test_serves_an_image(self):
+        self.assertEqual(self.get("/Pwika/Links/photo.jpg"), (200, b"photo"))
+
+    def test_missing_image(self):
+        self.assertEqual(self.get("/Pwika/Links/none.jpg"), (404, b"missing"))
+
+    def test_cannot_leave_the_sync_folder(self):
+        for path in (
+            "/Pwika/Links/../../../secret.jpg",
+            "/Pwika/Links/%2e%2e/%2e%2e/%2e%2e/secret.jpg",
+            "/Pwika/Links/%252e%252e/%252e%252e/%252e%252e/secret.jpg",
+            "/Pwika/Links/../../../SYNC-old/secret.jpg",
+            "/../Links/../secret.jpg",
+        ):
+            with self.subTest(path=path):
+                self.assertEqual(self.get(path), (404, b"missing"))

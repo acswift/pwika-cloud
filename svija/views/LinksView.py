@@ -7,9 +7,10 @@
 #
 # return HttpResponse("debugging message.")
 
-from django.core.exceptions import ObjectDoesNotExist
+from django.core.exceptions import ObjectDoesNotExist, SuspiciousFileOperation
 from django.http import FileResponse, HttpResponse
 from django.shortcuts import get_object_or_404
+from django.utils._os import safe_join
 from os.path import exists
 from svija.models import Settings
 from urllib.parse import unquote
@@ -30,7 +31,12 @@ def LinksView(request, request_prefix, img_file):
 
   path_parts     = img_path.split('/')
   path_parts_nfd = [unicodedata.normalize("NFD", p) for p in path_parts]
-  img_path = os.path.join(sync_folder, *path_parts_nfd)
+
+  # safe_join refuses addresses that leave the SYNC folder with ../
+  try:
+    img_path = safe_join(sync_folder, *path_parts_nfd)
+  except SuspiciousFileOperation:
+    img_path = ''
 
 #———————————————————————————————————————— does file exist?
 # see also Error404.py
