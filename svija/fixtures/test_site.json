@@ -1,0 +1,608 @@
+[
+  {
+    "model": "svija.section",
+    "pk": 3,
+    "fields": {
+      "code": "en",
+      "language": true,
+      "enabled": true,
+      "name": "Main Site",
+      "default_page": "home",
+      "order": 1,
+      "title": "• change this text in \"Section\" settings",
+      "touch": "Svija",
+      "email": "",
+      "bcc": "",
+      "subject": "email from your Svija website",
+      "mail_frm": "",
+      "form_name": "First and Last Names",
+      "form_business": "Business Name",
+      "form_email": "Email Address",
+      "form_message": "Type here…",
+      "form_send": "SEND",
+      "form_status": "See Svija Cloud › Sections › en",
+      "form_sending": "Sending Message…",
+      "form_rcvd": "Message Sent.",
+      "form_alert_rcvd": "Message Sent.",
+      "form_alert_fail": "Sending Failed.",
+      "comment": "This site was built entirely in Adobe Illustrator using Svija – visit svija.com for more information!"
+    }
+  },
+  {
+    "model": "svija.section",
+    "pk": 4,
+    "fields": {
+      "code": "dev",
+      "language": true,
+      "enabled": true,
+      "name": "Not Indexed by Google",
+      "default_page": "development",
+      "order": 2,
+      "title": "• Under Construction",
+      "touch": "Svija",
+      "email": "",
+      "bcc": "",
+      "subject": "",
+      "mail_frm": "",
+      "form_name": "",
+      "form_business": "",
+      "form_email": "",
+      "form_message": "",
+      "form_send": "",
+      "form_status": "",
+      "form_sending": "",
+      "form_rcvd": "",
+      "form_alert_rcvd": "",
+      "form_alert_fail": "",
+      "comment": "Site built entirely in SVG with Svija – visit svija.love for more information!"
+    }
+  },
+  {
+    "model": "svija.section",
+    "pk": 5,
+    "fields": {
+      "code": "*",
+      "language": false,
+      "enabled": true,
+      "name": "All Sections",
+      "default_page": "home",
+      "order": 0,
+      "title": "• change this text in \"Section\" settings",
+      "touch": "Svija",
+      "email": "",
+      "bcc": "",
+      "subject": "email from your Svija website",
+      "mail_frm": "",
+      "form_name": "First and Last Names",
+      "form_business": "Business Name",
+      "form_email": "Email Address",
+      "form_message": "Type here…",
+      "form_send": "SEND",
+      "form_status": "See Svija Cloud › Sections › en",
+      "form_sending": "Sending Message…",
+      "form_rcvd": "Message Sent.",
+      "form_alert_rcvd": "Message Sent.",
+      "form_alert_fail": "Sending Failed.",
+      "comment": "This site was built entirely in Adobe Illustrator using Svija – visit svija.com for more information!"
+    }
+  },
+  {
+    "model": "svija.screen",
+    "pk": 1,
+    "fields": {
+      "code": "cp",
+      "name": "Computer",
+      "order": 1,
+      "pixels": 0,
+      "width": 1200,
+      "visible": 1200,
+      "offsetx": 0,
+      "offsety": 0
+    }
+  },
+  {
+    "model": "svija.screen",
+    "pk": 2,
+    "fields": {
+      "code": "mb",
+      "name": "Mobile",
+      "order": 2,
+      "pixels": 500,
+      "width": 300,
+      "visible": 300,
+      "offsetx": 0,
+      "offsety": 0
+    }
+  },
+  {
+    "model": "svija.screen",
+    "pk": 3,
+    "fields": {
+      "code": "*",
+      "name": "All Screens",
+      "order": 0,
+      "pixels": 0,
+      "width": 0,
+      "visible": 0,
+      "offsetx": 0,
+      "offsety": 0
+    }
+  },
+  {
+    "model": "svija.module",
+    "pk": 1,
+    "fields": {
+      "name": "Menu MB",
+      "enabled": true,
+      "always": true,
+      "screen": 2,
+      "section": 3,
+      "tag": "",
+      "zindex": 999,
+      "css_id": "menu",
+      "filename": "Menu Module.ai",
+      "url": "",
+      "instructions": "",
+      "position": "floating",
+      "corner": "bottom right",
+      "offsetx": 0.0,
+      "offsety": 0.0
+    }
+  },
+  {
+    "model": "svija.module",
+    "pk": 2,
+    "fields": {
+      "name": "Menu CP",
+      "enabled": true,
+      "always": true,
+      "screen": 1,
+      "section": 3,
+      "tag": "",
+      "zindex": 99,
+      "css_id": "",
+      "filename": "Menu Module.ai",
+      "url": "",
+      "instructions": "",
+      "position": "attached",
+      "corner": "top left",
+      "offsetx": 0.0,
+      "offsety": 0.0
+    }
+  },
+  {
+    "model": "svija.module",
+    "pk": 3,
+    "fields": {
+      "name": "Footer CP",
+      "enabled": true,
+      "always": true,
+      "screen": 3,
+      "section": 3,
+      "tag": "",
+      "zindex": 999,
+      "css_id": "",
+      "filename": "Footer Module.ai",
+      "url": "",
+      "instructions": "",
+      "position": "attached",
+      "corner": "bottom left",
+      "offsetx": 0.0,
+      "offsety": 0.0
+    }
+  },
+  {
+    "model": "svija.robots",
+    "pk": 1,
+    "fields": {
+      "name": "Hidden from Google",
+      "contents": "user-agent: *\r\ndisallow: /*"
+    }
+  },
+  {
+    "model": "svija.robots",
+    "pk": 2,
+    "fields": {
+      "name": "Indexed by Google",
+      "contents": "user-agent: *\r\ndisallow: /dev/*"
+    }
+  },
+  {
+    "model": "svija.settings",
+    "pk": 2,
+    "fields": {
+      "robots": 2,
+      "section": 3,
+      "enabled": true,
+      "url": "base.pwika.site",
+      "p3_color": true,
+      "analytics_id": "n/a",
+      "tracking_on": false,
+      "adobe_project": "",
+      "adobe_sheet": "",
+      "color_main": "rgb(65%, 100%, 0%)",
+      "color_accent": "rgb(87%, 100%, 60% )",
+      "color_dark": "rgb(15%, 15%, 15% )",
+      "mail_id": "",
+      "mail_pass": "",
+      "mail_srv": "",
+      "mail_port": 587,
+      "mail_tls": true,
+      "notes": ""
+    }
+  },
+  {
+    "model": "svija.page",
+    "pk": 1,
+    "fields": {
+      "published": true,
+      "screen": 3,
+      "section": 3,
+      "url": "home",
+      "category": "",
+      "notes": "",
+      "pub_date": "2018-07-03T13:02:59Z",
+      "title": "Home",
+      "accessibility_name": "",
+      "accessibility_text": "",
+      "incl_modules": true,
+      "incl_scripts": true,
+      "default_dims": true,
+      "width": 0,
+      "visible": 0,
+      "offsetx": 0,
+      "offsety": 0,
+      "eache_reset": false
+    }
+  },
+  {
+    "model": "svija.page",
+    "pk": 27,
+    "fields": {
+      "published": true,
+      "screen": 3,
+      "section": 3,
+      "url": "missing",
+      "category": "",
+      "notes": "",
+      "pub_date": "2018-10-22T13:24:07Z",
+      "title": "Page Not Found",
+      "accessibility_name": "",
+      "accessibility_text": "",
+      "incl_modules": true,
+      "incl_scripts": true,
+      "default_dims": true,
+      "width": 0,
+      "visible": 0,
+      "offsetx": 0,
+      "offsety": 0,
+      "eache_reset": false
+    }
+  },
+  {
+    "model": "svija.page",
+    "pk": 42,
+    "fields": {
+      "published": true,
+      "screen": 3,
+      "section": 4,
+      "url": "development",
+      "category": "",
+      "notes": "",
+      "pub_date": "2018-10-22T13:24:07Z",
+      "title": "Under Construction",
+      "accessibility_name": "",
+      "accessibility_text": "",
+      "incl_modules": true,
+      "incl_scripts": true,
+      "default_dims": true,
+      "width": 0,
+      "visible": 0,
+      "offsetx": 0,
+      "offsety": 0,
+      "eache_reset": false
+    }
+  },
+  {
+    "model": "svija.page",
+    "pk": 43,
+    "fields": {
+      "published": true,
+      "screen": 3,
+      "section": 3,
+      "url": "page-2",
+      "category": "",
+      "notes": "",
+      "pub_date": "2018-07-03T13:02:59Z",
+      "title": "Page 2",
+      "accessibility_name": "",
+      "accessibility_text": "",
+      "incl_modules": true,
+      "incl_scripts": true,
+      "default_dims": true,
+      "width": 0,
+      "visible": 0,
+      "offsetx": 0,
+      "offsety": 0,
+      "eache_reset": false
+    }
+  },
+  {
+    "model": "svija.page",
+    "pk": 45,
+    "fields": {
+      "published": true,
+      "screen": 1,
+      "section": 3,
+      "url": "fonts",
+      "category": "",
+      "notes": "",
+      "pub_date": "2018-07-03T13:02:59Z",
+      "title": "Fonts",
+      "accessibility_name": "",
+      "accessibility_text": "",
+      "incl_modules": true,
+      "incl_scripts": true,
+      "default_dims": true,
+      "width": 0,
+      "visible": 0,
+      "offsetx": 0,
+      "offsety": 0,
+      "eache_reset": false
+    }
+  },
+  {
+    "model": "svija.page",
+    "pk": 46,
+    "fields": {
+      "published": true,
+      "screen": 2,
+      "section": 3,
+      "url": "fonts",
+      "category": "",
+      "notes": "",
+      "pub_date": "2018-10-22T13:24:07Z",
+      "title": "Fonts",
+      "accessibility_name": "",
+      "accessibility_text": "",
+      "incl_modules": true,
+      "incl_scripts": true,
+      "default_dims": true,
+      "width": 0,
+      "visible": 0,
+      "offsetx": 0,
+      "offsety": 0,
+      "eache_reset": false
+    }
+  },
+  {
+    "model": "svija.page",
+    "pk": 47,
+    "fields": {
+      "published": true,
+      "screen": 1,
+      "section": 3,
+      "url": "video",
+      "category": "",
+      "notes": "",
+      "pub_date": "2018-07-03T13:02:59Z",
+      "title": "Video",
+      "accessibility_name": "",
+      "accessibility_text": "",
+      "incl_modules": true,
+      "incl_scripts": true,
+      "default_dims": true,
+      "width": 0,
+      "visible": 0,
+      "offsetx": 0,
+      "offsety": 0,
+      "eache_reset": false
+    }
+  },
+  {
+    "model": "svija.page",
+    "pk": 48,
+    "fields": {
+      "published": true,
+      "screen": 2,
+      "section": 3,
+      "url": "video",
+      "category": "",
+      "notes": "",
+      "pub_date": "2018-10-22T13:24:07Z",
+      "title": "Video",
+      "accessibility_name": "",
+      "accessibility_text": "",
+      "incl_modules": true,
+      "incl_scripts": true,
+      "default_dims": true,
+      "width": 0,
+      "visible": 0,
+      "offsetx": 0,
+      "offsety": 0,
+      "eache_reset": false
+    }
+  },
+  {
+    "model": "svija.page",
+    "pk": 49,
+    "fields": {
+      "published": true,
+      "screen": 3,
+      "section": 3,
+      "url": "animation",
+      "category": "",
+      "notes": "",
+      "pub_date": "2018-07-03T13:02:59Z",
+      "title": "Animation",
+      "accessibility_name": "",
+      "accessibility_text": "",
+      "incl_modules": true,
+      "incl_scripts": true,
+      "default_dims": true,
+      "width": 0,
+      "visible": 0,
+      "offsetx": 0,
+      "offsety": 0,
+      "eache_reset": false
+    }
+  },
+  {
+    "model": "svija.page",
+    "pk": 51,
+    "fields": {
+      "published": true,
+      "screen": 1,
+      "section": 3,
+      "url": "contact",
+      "category": "",
+      "notes": "",
+      "pub_date": "2018-07-03T13:02:59Z",
+      "title": "Contact",
+      "accessibility_name": "",
+      "accessibility_text": "",
+      "incl_modules": true,
+      "incl_scripts": true,
+      "default_dims": true,
+      "width": 0,
+      "visible": 0,
+      "offsetx": 0,
+      "offsety": 0,
+      "eache_reset": false
+    }
+  },
+  {
+    "model": "svija.page",
+    "pk": 53,
+    "fields": {
+      "published": true,
+      "screen": 2,
+      "section": 3,
+      "url": "contact",
+      "category": "",
+      "notes": "",
+      "pub_date": "2018-07-03T13:02:59Z",
+      "title": "Contact",
+      "accessibility_name": "",
+      "accessibility_text": "",
+      "incl_modules": true,
+      "incl_scripts": true,
+      "default_dims": true,
+      "width": 0,
+      "visible": 0,
+      "offsetx": 0,
+      "offsety": 0,
+      "eache_reset": false
+    }
+  },
+  {
+    "model": "svija.illustrator",
+    "pk": 73,
+    "fields": {
+      "page": 27,
+      "filename": "Missing.ai",
+      "zindex": 0,
+      "enabled": true
+    }
+  },
+  {
+    "model": "svija.illustrator",
+    "pk": 86,
+    "fields": {
+      "page": 1,
+      "filename": "Home.ai",
+      "zindex": 0,
+      "enabled": true
+    }
+  },
+  {
+    "model": "svija.illustrator",
+    "pk": 100,
+    "fields": {
+      "page": 42,
+      "filename": "Development.ai",
+      "zindex": 0,
+      "enabled": true
+    }
+  },
+  {
+    "model": "svija.illustrator",
+    "pk": 101,
+    "fields": {
+      "page": 43,
+      "filename": "Page 2.ai",
+      "zindex": 0,
+      "enabled": true
+    }
+  },
+  {
+    "model": "svija.illustrator",
+    "pk": 103,
+    "fields": {
+      "page": 45,
+      "filename": "Fonts.ai",
+      "zindex": 0,
+      "enabled": true
+    }
+  },
+  {
+    "model": "svija.illustrator",
+    "pk": 104,
+    "fields": {
+      "page": 46,
+      "filename": "Fonts.ai",
+      "zindex": 0,
+      "enabled": true
+    }
+  },
+  {
+    "model": "svija.illustrator",
+    "pk": 105,
+    "fields": {
+      "page": 47,
+      "filename": "Video.ai",
+      "zindex": 0,
+      "enabled": true
+    }
+  },
+  {
+    "model": "svija.illustrator",
+    "pk": 106,
+    "fields": {
+      "page": 48,
+      "filename": "Video.ai",
+      "zindex": 0,
+      "enabled": true
+    }
+  },
+  {
+    "model": "svija.illustrator",
+    "pk": 107,
+    "fields": {
+      "page": 49,
+      "filename": "Animation.ai",
+      "zindex": 0,
+      "enabled": true
+    }
+  },
+  {
+    "model": "svija.illustrator",
+    "pk": 109,
+    "fields": {
+      "page": 51,
+      "filename": "Contact.ai",
+      "zindex": 0,
+      "enabled": true
+    }
+  },
+  {
+    "model": "svija.illustrator",
+    "pk": 111,
+    "fields": {
+      "page": 53,
+      "filename": "Contact.ai",
+      "zindex": 0,
+      "enabled": true
+    }
+  }
+]

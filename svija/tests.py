@@ -1,4 +1,4 @@
-"""Tests for the contact form, the page cache and the images in Links folders."""
+"""Tests for the contact form, the page cache, the images in Links folders and the pages."""
 
 import os
 import tempfile
@@ -188,3 +188,19 @@ class LinksViewTests(TestCase):
         ):
             with self.subTest(path=path):
                 self.assertEqual(self.get(path), (404, b"missing"))
+
+
+class PageViewTests(TestCase):
+    """Pages build from a small copy of the demo site's database."""
+
+    fixtures = ["test_site.json"]
+
+    def test_page_without_user_agent(self):
+        """Scripts and bots often send no User-Agent: the page still loads."""
+        self.assertEqual(self.client.get("/").status_code, 200)
+
+    def test_page_with_user_agent(self):
+        response = self.client.get(
+            "/", HTTP_USER_AGENT="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"
+        )
+        self.assertEqual(response.status_code, 200)
