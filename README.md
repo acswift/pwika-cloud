@@ -31,10 +31,7 @@ Pwika Cloud is the server side of [Pwika](https://github.com/acswift/pwika), a w
 
 ## Installing
 
-Pwika Cloud runs on a Debian server with PostgreSQL, nginx and uWSGI. Two other repos do the work:
-
-1. [pwika-server](https://github.com/acswift/pwika-server) sets up the server and installs Pwika Cloud
-2. [pwika-admin](https://github.com/acswift/pwika-admin) creates the sites
+Pwika Cloud runs on a Debian server with PostgreSQL, nginx and uWSGI. [pwika-admin](https://github.com/acswift/pwika-admin) sets up the server, installs Pwika Cloud, then creates the sites.
 
 What changed in each version is in the [releases](https://github.com/acswift/pwika-cloud/releases).
 
