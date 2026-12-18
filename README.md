@@ -72,7 +72,7 @@ Found a bug? Please [open an issue](https://github.com/acswift/pwika-cloud/issue
 
 ## License
 
-[GNU AGPL v3](LICENSE), except [GSAP](https://gsap.com), which is included under [its own licence](https://gsap.com/standard-license).
+Copyright (c) Andrew Swift — [GNU AGPL v3](LICENSE) or later, except [GSAP](https://gsap.com), which is included under [its own licence](https://gsap.com/standard-license).
 
 ## Author
 
