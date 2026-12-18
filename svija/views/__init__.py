@@ -1,6 +1,6 @@
 #———————————————————————————————————————— __init__.py
 
-version = '2.4.1'
+version = '2.4.2'
 import os, sys
 
 path = os.path.abspath(os.path.join(os.path.dirname(__file__), './'))
