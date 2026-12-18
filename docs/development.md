@@ -10,6 +10,8 @@ Notes for working on Pwika Cloud itself. To run the tests, see the [README](../R
 touch /etc/uwsgi/sites/*.ini
 ```
 
+On a test server, the sites can also restart by themselves when a Python file changes: add `py-autoreload = 1` to `/etc/uwsgi/sites/SITE.ini`. Leave it out on a real server, where it checks every file once a second.
+
 If a change adds a migration or touches `static/`, each site also needs:
 
 ```bash
