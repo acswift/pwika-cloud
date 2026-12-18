@@ -202,7 +202,7 @@ def construct_page(request, section_url, page_url, screen_code, status_code):
 
   #———————————————————————————————————————— template context
 
-  ua = request.headers["User-Agent"]
+  ua = request.headers.get("User-Agent", "")
 
   context = {
     'comments'         : section.comment,

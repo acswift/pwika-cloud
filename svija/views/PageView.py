@@ -70,7 +70,7 @@ def PageView(request, section_url='', page_url=''):
   screens = Screen.objects.filter(Q(code=screen_code)).exclude(code='*')
 
   if len(screens) == 0:
-    screen_code = derived_screen(request.headers["User-Agent"])
+    screen_code = derived_screen(request.headers.get("User-Agent", ""))
 
   request.screen_code = screen_code # needed by cache_per_user.py
 
