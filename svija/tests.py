@@ -12,8 +12,11 @@ from django.db import connection
 from django.db.migrations.executor import MigrationExecutor
 from django.http import HttpResponse
 from django.test import RequestFactory, TestCase, TransactionTestCase
+from django.urls import Resolver404, resolve
 
 from svija.models import Robots, Section, Settings
+from svija.views.Error404 import Error404
+from svija.views.LinksView import LinksView
 from svija.views.modules.cache_per_user import cache_per_user
 
 
@@ -188,6 +191,60 @@ class LinksViewTests(TestCase):
         ):
             with self.subTest(path=path):
                 self.assertEqual(self.get(path), (404, b"missing"))
+
+
+class ImageExtensionCaseTests(TestCase):
+    """Image URLs and 404 image fallbacks match extensions case-insensitively."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.addCleanup(os.chdir, os.getcwd())
+
+        root = Path(folder.name)
+        self.add(root / "SYNC/Pwika/Links/photo.JPG", b"photo-upper")
+        self.add(root / "static/svija/img/ff0000.jpg", b"missing-jpg")
+        self.add(root / "static/svija/img/ff0000.png", b"missing-png")
+        os.chdir(root)
+
+    def add(self, path, content):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+
+    def test_urls_match_uppercase_and_mixed_case_extensions(self):
+        for path in (
+            "/Pwika/Links/photo.JPG",
+            "/Pwika/Links/photo.JPEG",
+            "/Pwika/Links/photo.PNG",
+            "/Pwika/Links/photo.GiF",
+        ):
+            with self.subTest(path=path):
+                match = resolve(path)
+                self.assertIs(match.func, LinksView)
+
+        with self.assertRaises(Resolver404):
+            resolve("/Pwika/Links/document.PDF")
+
+    def test_links_view_serves_existing_and_missing_uppercase_images(self):
+        found = self.client.get("/Pwika/Links/photo.JPG")
+        self.assertEqual((found.status_code, found.getvalue()), (200, b"photo-upper"))
+
+        missing = self.client.get("/Pwika/Links/none.JPG")
+        self.assertEqual((missing.status_code, missing.getvalue()), (404, b"missing-jpg"))
+
+    def test_error404_handles_uppercase_and_mixed_case_image_extensions(self):
+        for path, expected in (
+            ("/images/missing.JPG", b"missing-jpg"),
+            ("/images/missing.PnG", b"missing-png"),
+        ):
+            with self.subTest(path=path):
+                request = RequestFactory().get(path)
+                response = Error404(request)
+                self.assertEqual((response.status_code, response.getvalue()), (404, expected))
+
+        non_image = Error404(RequestFactory().get("/images/missing.PDF"))
+        self.assertEqual(non_image.status_code, 404)
+        self.assertNotIn(non_image.getvalue(), (b"missing-jpg", b"missing-png"))
 
 
 class PageViewTests(TestCase):
