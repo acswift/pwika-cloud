@@ -60,7 +60,7 @@ def Error404(request, *args, **kwargs):
 #———————————————————————————————————————— 2. is it an image?
 # see also LinksView.py
 
-  pf = r'.+\.(jpeg|jpg|png|gif)$'
+  pf = r'.+\.(?i:jpeg|jpg|png|gif)$'
   img_file = request.path
 
   if re.search(pf, request.path):
